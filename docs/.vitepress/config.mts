@@ -1,0 +1,32 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  title: "D365FO Dev Standards",
+  description: "Best Practices and Coding Standards for Dynamics 365 Finance and Operations",
+  themeConfig: {
+    nav: [
+      { text: 'Mimari', link: '/' }
+    ],
+
+    sidebar: [
+      {
+        text: 'Standards',
+        items: [
+          { text: 'General', link: '/' },
+          { text: 'Data Model', link: '/data-model' },
+          { text: 'Coding Standards', link: '/code' },
+          { text: 'User Interface', link: '/user-interface' },
+          { text: 'DevOps', link: '/devops' }
+        ]
+      }
+    ],
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/vuejs/vitepress' }
+    ],
+    
+    search: {
+      provider: 'local'
+    }
+  }
+})
