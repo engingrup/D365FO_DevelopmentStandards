@@ -1,7 +1,8 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: "D365FO Dev Standards",
+  base: '/D365FO_DevelopmentStandards/',
+  title: "D365FO Standartları",
   description: "Best Practices and Coding Standards for Dynamics 365 Finance and Operations",
   themeConfig: {
     nav: [
