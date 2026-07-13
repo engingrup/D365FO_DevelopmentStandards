@@ -1,7 +1,7 @@
 # Coding Standards
 
 ## Class
-* Sınıf isimlendirmelerini İngilizce ve "PascalCase" formatında yazın.
+* Sınıf isimlendirmelerini "PascalCase" formatında yazın.
 * İsimlendirmelerde anlamsız kısaltmalardan kaçının ve işlevi açıkça belirtin.
 * Clean Code ve SOLID prensiplerine uygun, esnek, okunabilir ve sürdürülebilir bir yapı benimseyin.
 * Event Handler class'ları için her zaman `_EventHandler` suffix'ini kullanın.
@@ -12,27 +12,28 @@
 * Toplu işlemlerin (batch) tamamında standart olarak SysOperation Framework kullanın. RunBaseBatch Framework'ünü yeni geliştirmelerde tercih etmeyin.
 
 ## Method
-* Metot isimlendirmelerini İngilizce ve "camelCase" formatında yazın.
+* Metot isimlendirmelerini "camelCase" formatında yazın.
 * Metot isimlerini daima bir eylem (fiil) ile başlatın (Örn: `calculateTotalAmount`).
-* Metotlardaki parametre isimlerini İngilizce, "camelCase" ve alt çizgi (_) ile başlatın (Örn: `_customerAccount`).
+* Metotlardaki parametre isimlerini "camelCase" formatında yazın ve alt çizgi (_) ile başlatın (Örn: `_customerAccount`).
 * İsimlendirmelerde anlamsız kısaltmalardan kaçının.
 * Her metoda yalnızca tek bir sorumluluk verin.
-* Metot içeriklerini mümkün olduğunca kısa ve öz tutun. Karmaşık kısımları alt metotlara bölerek okunaklı hale getirin.
-* Parametre kontrollerini metodun başında gerçekleştirin ve geçersiz durumlarda erken çıkış (guard clauses) ile akışı sonlandırın. Normal işlem akışında ise metodun sonunda tek bir "return" noktası bırakın.
+* Metot içeriklerini mümkün olduğunca kısa ve öz tutun.
+* Karmaşık kısımları alt metotlara bölerek okunaklı hale getirin.
+* Parametre kontrollerini metodun başında yapın ve geçersiz durumlarda erken çıkış (guard clauses) ile akışı sonlandırın. Normal işlem akışında ise metodun sonunda tek bir "return" noktası bırakın.
 * İlkel veri tipli metot parametrelerinin değerlerini doğrudan değiştirmeyin. Bunun yerine metot içerisindeki bir değişkene değeri aktararak iş mantığınızı geliştirin.
 * Set-Based performansını bozmamak için zorunda kalmadıkça temel tablo metotlarını (`insert`, `update`, `delete`) ezmeyin.
 * Kullanıcıdan alınan verileri iş kurallarınıza göre mutlaka doğrulayın ve gerekiyorsa normalize edin.
 * Metot içerisinde yapılan düzenlemeler için eklenen yorum satırlarında standart bir format kullanın ve kodun ne yaptığını değil, neden yapıldığını açıklayın (Format: `//YYYY-MM-DD DeveloperAlias #WorkItemId Description`).
-* Geliştirilen yardımcı metotların Core modele eklenip eklenmeyeceğini göz önünde bulundurarak yeniden kullanılabilirliğini değerlendirin.
+* Geliştirilen yardımcı metotların genel kullanım için oluşturulmuş class'lara eklenip eklenmeyeceğini göz önünde bulundurarak yeniden kullanılabilirliğini değerlendirin.
 * Metot imzalarındaki erişim belirleyicilerini (private, protected, public) ihtiyacı karşılayacak en kısıtlayıcı seviyede tanımlayın.
-* Boolean gibi mantıksal metot dönüş değerlerinde mümkün olduğunca pozitif mantık kullanın.
+* Boolean gibi mantıksal metot dönüş değerlerinde mümkün olduğunca pozitif isimlendirme mantığı kullanın.
 
 ## Variable
-* Değişken isimlendirmelerini İngilizce ve "camelCase" formatında yazın.
+* Değişken isimlendirmelerini "camelCase" formatında yazın.
 * Anlamsız kısaltmalardan kaçının ve işlevi açıkça belirtin.
 * Değişkenleri, kod içerisinde ilk kullanıldıkları satıra en yakın yerde tanımlayın.
 * Boolean gibi mantıksal veri tipine sahip değişken adlarını is, has, can veya should gibi öneklerle başlatın (Örn: `isProcessed`).
-* Boolean değişkenlerde mümkün olduğunca pozitif mantık kullanın.
+* Boolean değişkenlerde mümkün olduğunca pozitif isimlendirme mantığı kullanın.
 
 ## Conditional Statements
 * İç içe geçmiş karmaşık "if-else" bloklarından (if-else hell) kaçının. Kodun bağlamına göre "switch-case", erken çıkış (guard clauses) yapıları, metotlara ayırma veya davranışın tipe göre değiştiği durumlarda polimorfizm gibi yapıları tercih edin.
@@ -48,7 +49,7 @@
 * İlişkili tablolarda varlık kontrolü için `exists join` veya `notexists join` kullanın. Ancak tek bir tabloda kaydın varlığını kontrol ediyorsanız, `select firstonly RecId from TableName` şeklinde sadece RecId alanını çekerek performansı optimize edin.
 
 ## Transaction
-* Transaction'ı her zaman aynı metot içerisinde (`ttsbegin` / `ttscommit`) başlatıp sonlandırın.
+* Transaction'ı her zaman aynı metot içerisinde başlatıp sonlandırın (`ttsbegin` / `ttscommit`).
 * Transaction kapsamını mümkün olan en kısa sürede tamamlanacak şekilde tasarlayın.
 * Transaction kapsamını call stack akışında mutlaka bir "try-catch" bloğu içerisinde çalıştırın.
 * Transaction devam ederken kullanıcıdan veri bekleyen diyalog kutularını veya duraksatıcı durumları asla tetiklemeyin.

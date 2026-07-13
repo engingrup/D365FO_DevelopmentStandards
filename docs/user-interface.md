@@ -1,8 +1,7 @@
 # User Interface
 
 ## Form
-* İsimlendirmelerini İngilizce ve "PascalCase" formatında yazın.
-* "Label" özelliğini tanımlarken normal bir cümle gibi sadece ilk kelimenin ilk harfini büyük yazın.
+* İsimlendirmelerini "PascalCase" formatında yazın.
 * Microsoft Form Template ve Design Pattern'lerinden faydalanmayı mutlaka değerlendirin ve uygulayın.
 * Tüm geri alınamaz işlemlerden önce kullanıcıdan dialog ile onay isteyin.
 
