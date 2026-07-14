@@ -1,21 +1,17 @@
 # User Interface
 
 ## Form
-* İsimlendirmelerini "PascalCase" formatında yazın.
+* İsimlendirmelerini `PascalCase` formatında yazın.
 * Microsoft Form Template ve Design Pattern'lerinden faydalanmayı mutlaka değerlendirin ve uygulayın.
 * Tüm geri alınamaz işlemlerden önce kullanıcıdan dialog ile onay isteyin.
+* Özel (custom) oluşturulan yeni formlarda kodları direk olarak form üzerinde yazın.
+* Standart formlarda yapılacak özellştirmeler için her zaman Event Handler class'ları oluşturun.
 
 ## Form DataSource
-* Extension isimlendirmelerini şu formatta kullanın: `Classes\{FormFullName}Form_{DatasourceFullName}DS_ENG_Extension`
-* Örnek: `Classes\PurchTableForm_PurchTableDS_ENG_Extension`
-* Attibute kullanımı: `[ExtensionOf(formDataSourceStr(PurchEditLines, PurchParmUpdate))]`
+* ...
 
 ## Form Datasource Field
-* Extension isimlendirmelerini şu formatta kullanın: `Classes\{FormFullName}Form_{DatasourceFullName}DS_{FieldName}_ENG_Extension`
-* Örnek: `Classes\LedgerJournalTransDailyForm_LedgerJournalTransDS_AccountAgreementId_ENG_Extension`
-* Attribute kullanımı: `[ExtensionOf(formDataFieldStr(PurchEditLines, PurchParmUpdate, CheckCreditMax))]`
+* ...
 
 ## Form Control
-* Extension isimlendirmelerini şu formatta kullanın: `Classes\{FormFullName}Form_{ControlFullName}Ctrl_ENG_Extension`
-* Örnek: `Classes\LedgerJournalTransDailyForm_AccountAgreementId_ENG_Extension`
-* Attribute kullanımı: `[ExtensionOf(formControlStr(PurchEditLines, CheckCreditMax))]`
+* ...
