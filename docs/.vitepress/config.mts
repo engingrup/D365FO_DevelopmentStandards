@@ -23,7 +23,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://engingrup.github.io/D365FO_DevelopmentStandards/' }
+      { icon: 'github', link: 'https://github.com/engingrup/D365FO_DevelopmentStandards' }
     ],
     
     search: {
