@@ -24,7 +24,7 @@
 * İlkel veri tipli metot parametrelerinin değerlerini doğrudan değiştirmeyin. Bunun yerine metot içerisindeki bir değişkene değeri aktararak iş mantığınızı geliştirin.
 * Set-Based performansını bozmamak için zorunda kalmadıkça temel tablo metotlarını (`insert`, `update`, `delete`) ezmeyin.
 * Kullanıcıdan alınan verileri iş kurallarınıza göre mutlaka doğrulayın ve gerekiyorsa normalize edin.
-* Metot içerisinde yapılan düzenlemeler için eklenen yorum satırlarında standart bir format kullanın ve kodun ne yaptığını değil, neden yapıldığını açıklayın (Format: `//YYYY-MM-DD DeveloperAlias #WorkItemId Description`).
+* Metot içerisinde yapılan düzenlemeler için eklenen yorum satırlarında standart bir format kullanın ve kodun ne yaptığını değil, neden yapıldığını açıklayın (Format: `//YYYYMMDD DevAlias #WorkId Desc`).
 * Geliştirilen yardımcı metotların genel kullanım için oluşturulmuş class'lara eklenip eklenmeyeceğini göz önünde bulundurarak yeniden kullanılabilirliğini değerlendirin.
 * Metot imzalarındaki erişim belirleyicilerini (private, protected, public) ihtiyacı karşılayacak en kısıtlayıcı seviyede tanımlayın.
 * Boolean gibi mantıksal metot dönüş değerlerinde mümkün olduğunca pozitif isimlendirme mantığı kullanın.
@@ -50,10 +50,13 @@
 * İlişkili tablolarda varlık kontrolü için `exists join` veya `notexists join` kullanın. Ancak tek bir tabloda kaydın varlığını kontrol ediyorsanız, `select firstonly RecId from TableName` şeklinde sadece RecId alanını çekerek performansı optimize edin.
 
 ## Transaction
-* Transaction'ı her zaman aynı metot içerisinde başlatıp sonlandırın (`ttsbegin` / `ttscommit`).
+* Transaction'ı her zaman aynı metot içerisinde başlatıp sonlandırın (`ttsBegin` / `ttsCommit`).
 * Transaction kapsamını mümkün olan en kısa sürede tamamlanacak şekilde tasarlayın.
 * Transaction kapsamını call stack akışında mutlaka bir `try-catch` bloğu içerisinde çalıştırın.
 * Transaction devam ederken kullanıcıdan veri bekleyen diyalog kutularını veya duraksatıcı durumları asla tetiklemeyin.
+* Gereksiz iç içe ttsBegin / ttsCommit bloklarından kaçının. X++'ta iç içe transaction blokları bağımsız transaction veya savepoint oluşturmaz. Tüm değişiklikler ancak en dıştaki transaction başarıyla tamamlandığında kalıcı hale gelir. 
+* Transaction sınırlarını mümkün olduğunca iş sürecinin bütünlüğünü sağlayacak seviyede belirleyin. 
+* Yeniden kullanılabilir ve bağımsız çağrılabilen `public` metotların kendi transaction kapsamlarını yönetmesi sağlayın.
 
 ## Exception
 * Hata yönetimi gereken durumlarda `try-catch-finally` yapısını kullanın ve her hata tipi için ayrı catch bloğu tanımlayarak exception yönetimini detaylandırın.
